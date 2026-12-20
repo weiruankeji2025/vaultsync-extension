@@ -1,11 +1,16 @@
 {
   "manifest_version": 3,
   "name": "VaultSync 自动填写",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "VaultSync Web 的浏览器扩展版：零知识加密密码库，自动填写登录表单。/ Autofill companion for VaultSync Web.",
   "action": {
     "default_popup": "popup.html",
-    "default_title": "VaultSync"
+    "default_title": "VaultSync",
+    "default_icon": {
+      "16": "icon16.png",
+      "48": "icon48.png",
+      "128": "icon128.png"
+    }
   },
   "permissions": [
     "storage",
@@ -24,5 +29,10 @@
     "gecko": {
       "id": "vaultsync@weiruan.org"
     }
+  },
+  "icons": {
+    "16": "icon16.png",
+    "48": "icon48.png",
+    "128": "icon128.png"
   }
 }
