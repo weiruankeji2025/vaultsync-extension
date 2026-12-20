@@ -1,4 +1,14 @@
-# VaultSync 自动填写扩展 · VaultSync Autofill Extension
+<div align="center">
+
+![VaultSync 扩展](assets/banner.webp)
+
+# 🔐 VaultSync 自动填写扩展
+
+[![stars](https://img.shields.io/github/stars/weiruankeji2025/vaultsync-extension?style=for-the-badge&color=0b7cff)](https://github.com/weiruankeji2025/vaultsync-extension/stargazers)
+[![License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)](LICENSE)
+[![网页版](https://img.shields.io/badge/网页版-VaultSync_Web-00c2ff?style=for-the-badge)](https://weiruankeji2025.github.io/vaultsync-web/)
+
+</div>
 
 VaultSync Web 的浏览器扩展版，解决纯网页无法自动填写的问题。与网页版共用同一套加密格式（PBKDF2-HMAC-SHA256 60 万次 + AES-256-GCM，零知识）。
 
@@ -22,3 +32,11 @@ Autofill companion for VaultSync Web. Same encrypted vault format, zero-knowledg
 - 已知限制：登录框在 iframe 里的网站填不了（为避免把密码送进第三方框架，只注入顶层页面）；复制的密码不会自动从剪贴板清除
 
 在线版 / Web version: https://weiruankeji2025.github.io/vaultsync-web/
+
+---
+
+<div align="center">
+
+**[威软科技 weiruan.org](https://weiruan.org)** · 开源项目同步更新中
+
+</div>
