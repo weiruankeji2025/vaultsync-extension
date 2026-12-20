@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<style>
+body{font-family:system-ui,sans-serif;width:340px;margin:0;padding:14px;background:#f4f9ff;color:#1c2b3a}
+h1{font-size:17px;margin:0 0 10px;color:#0a2a5e}
+input,button{width:100%;box-sizing:border-box;padding:9px 11px;margin:5px 0;border-radius:10px;border:1px solid #cfe4fb;font-size:14px}
+button{background:linear-gradient(90deg,#0b7cff,#00c2ff);color:#fff;border:none;font-weight:600;cursor:pointer}
+button.ghost{background:#fff;color:#0b7cff;border:1px solid #bcdcff}
+.entry{background:#fff;border:1px solid #e2eefb;border-radius:12px;padding:10px 12px;margin:8px 0}
+.entry b{color:#0a2a5e}.entry small{color:#5b7186;display:block}
+.entry button{width:auto;padding:6px 14px;margin:6px 6px 0 0}
+#msg{color:#b3261e;font-size:13px;min-height:18px}
+.hidden{display:none}
+</style></head><body>
+<h1>🔐 VaultSync 自动填写</h1>
+<div id="unlock-view">
+  <input id="master" type="password" placeholder="主密码 / Master password" autocomplete="current-password">
+  <button id="btn-unlock">解锁 / Unlock</button>
+  <details><summary>同步设置 / Sync (GitHub Gist)</summary>
+    <input id="gist-id" placeholder="Gist ID">
+    <input id="gist-token" type="password" placeholder="GitHub Token (gist 权限)">
+    <button id="btn-pull" class="ghost">从 Gist 拉取 / Pull</button>
+  </details>
+  <details><summary>导入加密文件 / Import file</summary>
+    <input id="import-file" type="file" accept=".json,application/json">
+  </details>
+</div>
+<div id="vault-view" class="hidden">
+  <input id="search" placeholder="搜索条目 / Search">
+  <div id="list"></div>
+  <button id="btn-lock" class="ghost">锁定 / Lock</button>
+</div>
+<p id="msg"></p>
+<script src="crypto.js"></script>
+<script src="popup.js"></script>
+</body></html>
