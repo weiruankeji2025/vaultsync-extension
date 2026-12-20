@@ -15,7 +15,7 @@ async function unlock() {
     const vault = await VaultCrypto.decryptVault(pw, env);
     if (!vault || !Array.isArray(vault.entries)) throw new Error('bad');
     entries = vault.entries.filter((e) => !e.deleted);
-    await chrome.storage.session.set({ unlockedAt: Date.now() });
+    await chrome.storage.session.set({ unlockedAt: Date.now(), entries });
     $('unlock-view').classList.add('hidden');
     $('vault-view').classList.remove('hidden');
     $('master').value = '';
@@ -29,14 +29,14 @@ async function render() {
   const host = tab && tab.url ? hostOf(tab.url) : '';
   const list = $('list');
   list.replaceChildren();
-  const sorted = [...entries].sort((a, b) =>
-    (hostOf(b.url) === host) - (hostOf(a.url) === host));
+  const match = (u) => { const h = hostOf(u); return h && host && (host === h || host.endsWith('.' + h)); };
+  const sorted = [...entries].sort((a, b) => match(b.url) - match(a.url));
   for (const e of sorted) {
     if (q && ![e.name, e.username, e.url].join(' ').toLowerCase().includes(q)) continue;
     const div = document.createElement('div'); div.className = 'entry';
     const b = document.createElement('b'); b.textContent = e.name || '(未命名)';
     const small = document.createElement('small');
-    small.textContent = [e.username, hostOf(e.url)].filter(Boolean).join(' · ') + (hostOf(e.url) === host ? ' ✓ 本站' : '');
+    small.textContent = [e.username, hostOf(e.url)].filter(Boolean).join(' · ') + (match(e.url) ? ' ✓ 本站' : '');
     const fill = document.createElement('button'); fill.textContent = '自动填写';
     fill.onclick = () => autofill(e);
     const copy = document.createElement('button'); copy.className = 'ghost'; copy.textContent = '复制密码';
@@ -119,3 +119,12 @@ $('import-file').onchange = async (ev) => {
   } catch (e) { msg('导入失败：' + e.message); }
 };
 chrome.storage.local.get('gistId').then((d) => { if (d.gistId) $('gist-id').value = d.gistId; });
+// 会话内已解锁则直接进入 / restore unlocked session
+chrome.storage.session.get('entries').then((d) => {
+  if (d.entries && d.entries.length) {
+    entries = d.entries;
+    $('unlock-view').classList.add('hidden');
+    $('vault-view').classList.remove('hidden');
+    render();
+  }
+});
